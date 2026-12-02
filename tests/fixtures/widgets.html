@@ -1,0 +1,155 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Widget behaviours (hand-written test page)</title>
+<!--
+  Mimics behaviours real application pages have but saved copies lose:
+  a searchable dropdown (like Greenhouse's), a location search box, Yes/No buttons (like Ashby's),
+  a resume parser that fills fields after upload, a follow-up question that appears after an answer,
+  a hidden bot-trap field, and a two-page form with Next then Submit.
+  It is an imitation: live trials on real sites are still needed.
+-->
+<style>.hidden{display:none} [role=listbox]{border:1px solid #ccc}</style>
+</head>
+<body>
+<form id="app" onsubmit="return false">
+  <section id="page1">
+    <h2>Your details</h2>
+    <div class="field"><label for="first">First name*</label><input id="first" name="first" required></div>
+    <div class="field"><label for="middle">Middle name</label><input id="middle" name="middle"></div>
+    <div class="field"><label for="last">Last name*</label><input id="last" name="last" required value="Person-Smith"></div>
+    <div class="field"><label for="company">Current company</label><input id="company" name="company"></div>
+    <div class="field hidden"><label for="trap">Website</label><input id="trap" name="website_url"></div>
+
+    <div role="group" aria-labelledby="resume-label"><div id="resume-label">Resume/CV*</div>
+      <label for="resume">Attach</label><input id="resume" type="file" class="visually-hidden"></div>
+
+    <div class="select">
+      <label id="auth-label" for="auth">Are you legally authorized to work in the United States?*</label>
+      <div class="select__container"><div class="select__control">
+        <div class="select__value-container"><div class="select__single-value" id="auth-value"></div>
+          <input id="auth" role="combobox" aria-labelledby="auth-label" aria-required="true" aria-controls="auth-list" autocomplete="off"></div>
+      </div><div id="auth-list" role="listbox" class="hidden"></div></div>
+    </div>
+
+    <div class="select">
+      <label id="loc-label" for="loc">Location (City)*</label>
+      <div class="select__container"><div class="select__control">
+        <div class="select__value-container"><div class="select__single-value" id="loc-value"></div>
+          <input id="loc" role="combobox" aria-labelledby="loc-label" aria-required="true" aria-controls="loc-list" autocomplete="off"></div>
+      </div><div id="loc-list" role="listbox" class="hidden"></div></div>
+    </div>
+
+    <div class="select">
+      <label id="school-label" for="school">School*</label>
+      <div class="select__container"><div class="select__control">
+        <div class="select__value-container"><div class="select__single-value" id="school-value"></div>
+          <input id="school" role="combobox" aria-labelledby="school-label" aria-required="true" aria-controls="school-list" autocomplete="off"></div>
+      </div><div id="school-list" role="listbox" class="hidden"></div></div>
+    </div>
+    <div class="field"><label for="phone">Phone*</label><input id="phone" type="tel" required></div>
+    <!-- An always-present option list belonging to something else (like a phone country picker). -->
+    <div role="listbox" aria-label="Country code"><div role="option">Canada +1</div><div role="option">United States +1</div></div>
+
+    <!-- Like Lever's location box: suggestions are plain divs that load on key-up; leaving without picking one clears it. -->
+    <div class="field"><label><div class="application-label">Current location*</div><div class="application-field">
+      <input class="location-input" id="lever-loc" type="text" name="location" required><input id="selected-location" type="hidden" name="selectedLocation">
+      <div class="dropdown-container" style="display:none"><div class="dropdown-results"></div></div></div></label></div>
+
+    <div class="field-entry">
+      <label class="question-title">Are you 18 years or older?</label>
+      <div class="input-yesno"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button><input type="checkbox" class="hidden" name="adult"></div>
+    </div>
+
+    <fieldset>
+      <legend>Will you require visa sponsorship to work in the US?*</legend>
+      <label><input type="radio" name="sponsor" value="yes" required> Yes</label>
+      <label><input type="radio" name="sponsor" value="no" required> No</label>
+    </fieldset>
+    <div class="field hidden" id="visa-wrap"><label for="visa">What visa type will you need?</label><input id="visa" name="visa"></div>
+
+    <div class="field hidden" id="blocker"><label for="block">Favourite internal tool*</label><input id="block" name="block"></div>
+
+    <button type="button" id="next">Next</button>
+  </section>
+
+  <section id="page2" class="hidden">
+    <h2>Contact</h2>
+    <div class="field"><label for="email">Email*</label><input id="email" type="email" required></div>
+    <button type="submit">Submit application</button>
+  </section>
+</form>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  if (location.hash === "#blocked") $("blocker").classList.remove("hidden"), $("block").required = true;
+
+  // Searchable dropdown: options appear on mousedown or ArrowDown; picking one shows it as the value.
+  function dropdown(input, list, valueEl, source) {
+    const render = (q) => {
+      const items = source(q);
+      list.innerHTML = "";
+      items.forEach((t, i) => {
+        const o = document.createElement("div");
+        o.setAttribute("role", "option"); o.id = list.id + "-" + i; o.textContent = t;
+        o.addEventListener("click", () => { valueEl.textContent = t; input.value = ""; list.classList.add("hidden"); });
+        list.appendChild(o);
+      });
+      list.classList.toggle("hidden", items.length === 0);
+    };
+    // Like Greenhouse: a wrapper opens the menu on mouse-up; mousedown alone does nothing.
+    input.closest(".select__container").addEventListener("mouseup", () => render(input.value));
+    input.addEventListener("keydown", (e) => { if (e.key === "ArrowDown") render(input.value); if (e.key === "Escape") list.classList.add("hidden"); });
+    input.addEventListener("input", () => setTimeout(() => render(input.value), 150));
+  }
+  dropdown($("auth"), $("auth-list"), $("auth-value"), () => ["Yes", "No"]);
+  // Like Greenhouse's school list: the first 100 schools, and yours only appears once you type.
+  const schools = Array.from({ length: 100 }, (_, i) => `Aardvark College ${i + 1}`).concat(["University of Waterloo", "Wilfrid Laurier University"]);
+  dropdown($("school"), $("school-list"), $("school-value"), (q) => (q.trim() ? schools.filter((s) => s.toLowerCase().includes(q.trim().toLowerCase())) : schools.slice(0, 100)));
+  // Like Greenhouse's phone box: keeps digits only.
+  $("phone").addEventListener("input", () => { $("phone").value = $("phone").value.replace(/\D/g, ""); });
+  // Location search: nothing until you type, then matching places.
+  const places = ["Waterloo, ON, Canada", "Waterloo, IA, USA", "Toronto, ON, Canada"];
+  dropdown($("loc"), $("loc-list"), $("loc-value"), (q) => q.length < 2 ? [] : places.filter((p) => p.toLowerCase().includes(q.toLowerCase().split(",")[0])));
+
+  // Yes/No buttons that toggle aria-pressed and a hidden checkbox.
+  document.querySelectorAll(".input-yesno button").forEach((b) => b.addEventListener("click", () => {
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    b.parentElement.querySelector("input").checked = b.textContent === "Yes";
+  }));
+
+  // Follow-up question appears after answering sponsorship.
+  document.querySelectorAll("input[name=sponsor]").forEach((r) => r.addEventListener("change", () => {
+    $("visa-wrap").classList.toggle("hidden", r.value !== "yes" || !r.checked);
+  }));
+
+  // Resume parser: fills some fields (one wrongly) shortly after upload.
+  $("resume").addEventListener("change", () => setTimeout(() => {
+    const set = (el, v) => { el.value = v; };
+    set($("first"), "TEST");
+    set($("company"), "Parsed Co");
+    set($("middle"), "Q");
+  }, 100));
+
+  (() => {
+    const input = $("lever-loc"), box = input.parentElement.querySelector(".dropdown-container"), results = box.querySelector(".dropdown-results");
+    const found = ["Waterloo, ON, CAN", "Waterloo, IA, USA"];
+    let picked = false;
+    input.addEventListener("keyup", () => setTimeout(() => {
+      results.innerHTML = "";
+      found.filter((f) => f.toLowerCase().startsWith(input.value.toLowerCase().slice(0, 8))).forEach((f, i) => {
+        const d = document.createElement("div"); d.className = "dropdown-location"; d.id = "location-" + i; d.textContent = f;
+        d.addEventListener("click", () => { input.value = f; $("selected-location").value = JSON.stringify({ name: f }); picked = true; box.style.display = "none"; });
+        results.appendChild(d);
+      });
+      box.style.display = results.children.length ? "" : "none";
+      picked = false;
+    }, 150));
+    input.addEventListener("blur", () => setTimeout(() => { if (!picked) input.value = ""; }, 200));
+  })();
+
+  $("next").addEventListener("click", () => { $("page1").classList.add("hidden"); $("page2").classList.remove("hidden"); });
+</script>
+</body>
+</html>

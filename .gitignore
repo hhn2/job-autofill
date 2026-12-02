@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+# Personal data never goes in git
+private/
+*.facts.json
+*.pdf
+!tests/fixtures/**/*.pdf
+dist-test/
+dist-trial/
+# Copies of real companies' application pages: for local study only, never published
+tests/fixtures/captured/

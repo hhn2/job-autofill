@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Software Engineer Intern - Acme (Lever-style test form)</title></head>
+<body>
+<!--
+  Hand-written test form that follows Lever's markup patterns: questions are <li class="application-question">
+  with the question text in .application-label, wrapping <label>s around standard fields, custom questions as
+  radio/checkbox lists and <select>s, and a location box whose suggestions load from a server (not here).
+  Company and questions are invented. No page scripts, like a saved copy.
+-->
+<form id="application-form" method="POST" action="#">
+  <ul>
+    <li class="application-question resume">
+      <label><div class="application-label">Resume/CV<span class="required">✱</span></div>
+        <div class="application-field"><a class="visible-resume-upload">ATTACH RESUME/CV</a>
+          <input id="resume-upload-input" type="file" name="resume">
+          <span class="resume-upload-failure" aria-live="polite">Couldn't auto-read resume.</span>
+          <span class="resume-upload-working">Analyzing resume...</span></div></label>
+    </li>
+    <li class="application-question"><label><div class="application-label">Full name<span class="required">✱</span></div>
+      <div class="application-field"><input type="text" name="name" required></div></label></li>
+    <li class="application-question"><label><div class="application-label">Email<span class="required">✱</span></div>
+      <div class="application-field"><input type="email" name="email" required></div></label></li>
+    <li class="application-question"><label><div class="application-label">Phone</div>
+      <div class="application-field"><input type="text" name="phone"></div></label></li>
+    <li class="application-question"><label><div class="application-label">Current location <span class="required">✱</span></div>
+      <div class="application-field">
+        <input class="location-input" id="location-input" type="text" name="location" required>
+        <input id="selected-location" type="hidden" name="selectedLocation">
+        <div class="dropdown-container" style="display:none"><div class="dropdown-results"></div>
+          <div class="dropdown-no-results" style="display:none">No location found. Try entering a different location</div>
+          <div class="dropdown-loading-results" style="display:none">Loading</div></div>
+      </div></label></li>
+    <li class="application-question"><label><div class="application-label">Current company</div>
+      <div class="application-field"><input type="text" name="org"></div></label></li>
+    <li class="application-question"><label><div class="application-label">LinkedIn URL</div>
+      <div class="application-field"><input type="text" name="urls[LinkedIn]"></div></label></li>
+    <li class="application-question"><label><div class="application-label">GitHub URL</div>
+      <div class="application-field"><input type="text" name="urls[GitHub]"></div></label></li>
+    <li class="application-question"><label><div class="application-label">Portfolio URL</div>
+      <div class="application-field"><input type="text" name="urls[Portfolio]"></div></label></li>
+  </ul>
+
+  <div class="custom-questions">
+    <ul>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width multiple-choice"><div class="text">Language Skill(s) (Check all that apply)<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><ul data-qa="checkboxes">
+          <li><label><input type="checkbox" name="cards[c1][field0]" value="English"><span class="application-answer-alternative">English</span></label></li>
+          <li><label><input type="checkbox" name="cards[c1][field0]" value="French"><span class="application-answer-alternative">French</span></label></li>
+          <li><label><input type="checkbox" name="cards[c1][field0]" value="Korean"><span class="application-answer-alternative">Korean</span></label></li>
+          <li><label><input type="checkbox" name="cards[c1][field0]" value="Choose not to disclose"><span class="application-answer-alternative">Choose not to disclose</span></label></li>
+        </ul></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width text"><div class="text">Preferred Name | What would you like us to call you?</div></div>
+        <div class="application-field full-width"><input type="text" name="cards[c2][field0]"></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width text"><div class="text">Name Pronunciation | How do you pronounce your name?</div></div>
+        <div class="application-field full-width"><input type="text" name="cards[c2][field1]"></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width multiple-choice"><div class="text">Are you legally authorized to work in the country for which you are applying?<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><ul data-qa="multiple-choice">
+          <li><label><input type="radio" name="cards[c3][field0]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li>
+          <li><label><input type="radio" name="cards[c3][field0]" value="No" required><span class="application-answer-alternative">No</span></label></li>
+        </ul></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width multiple-choice"><div class="text">Will you now or in the future require sponsorship for employment visa status (e.g., H-1B, etc.)?<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><ul data-qa="multiple-choice">
+          <li><label><input type="radio" name="cards[c3][field1]" value="Yes" required><span class="application-answer-alternative">Yes</span></label></li>
+          <li><label><input type="radio" name="cards[c3][field1]" value="No" required><span class="application-answer-alternative">No</span></label></li>
+        </ul></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width dropdown"><div class="text">Which university are you currently attending or did you last attend? Please select "Other (School Not Listed)" if your school is not listed.<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><div class="application-dropdown"><select name="cards[c4][field0]" required>
+          <option value="">Click Here</option><option value="McGill University">McGill University</option>
+          <option value="University of Toronto">University of Toronto</option><option value="University of Waterloo">University of Waterloo</option>
+          <option value="Other (School Not Listed)">Other (School Not Listed)</option></select></div></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width dropdown"><div class="text">Please tell us how you heard about this internship opportunity.<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><div class="application-dropdown"><select name="cards[c5][field0]" required>
+          <option value="">Select...</option><option>Campus Event</option><option>Friend or Family</option><option>Job Board</option></select></div></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width dropdown"><div class="text">Please include your intended graduation year for the degree or relevant learning program that you are currently pursuing or have completed.<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><div class="application-dropdown"><select name="cards[c6][field0]" required>
+          <option value="">Select...</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option></select></div></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width dropdown"><div class="text">Please include your intended graduation month for the degree or relevant learning program that you are currently pursuing or have completed.<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><div class="application-dropdown"><select name="cards[c7][field0]" required>
+          <option value="">Select...</option><option>January</option><option>April</option><option>August</option><option>December</option></select></div></div></div></li>
+      <li class="application-question custom-question"><div>
+        <div class="application-label full-width multiple-choice"><div class="text">As part of our interview process, we may use AI notetakers to transcribe conversations. Please see our candidate privacy policy for more information.<span class="required">✱</span></div></div>
+        <div class="application-field full-width required-field"><ul data-qa="multiple-choice">
+          <li><label><input type="radio" name="cards[c8][field0]" value="Yes, I consent" required><span class="application-answer-alternative">Yes, I consent</span></label></li>
+          <li><label><input type="radio" name="cards[c8][field0]" value="No, I do not consent" required><span class="application-answer-alternative">No, I do not consent</span></label></li>
+        </ul></div></div></li>
+    </ul>
+  </div>
+
+  <ul>
+    <li class="application-question additional-information"><div class="application-label">Additional information</div>
+      <div class="application-field"><textarea name="comments" id="additional-information"></textarea></div></li>
+  </ul>
+  <div class="application-consent"><label><input type="hidden" name="consent[marketing]" value="0"><input type="checkbox" name="consent[marketing]" value="1">
+    Acme has my consent to contact me about future job opportunities.</label></div>
+  <button type="button" id="btn-submit" class="postings-btn">Submit application</button>
+</form>
+</body>
+</html>

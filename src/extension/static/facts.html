@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My facts · Job Autofill</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <h1>My facts</h1>
+  <p class="lede">The only things the filler will ever enter. Leave anything blank to be asked each time.
+    Stored unencrypted in this browser on this computer: don't add passwords, SIN or date of birth.</p>
+  <div class="row">
+    <button id="save" class="primary">Save</button>
+    <button id="import">Import starter file…</button>
+    <button id="export">Export backup</button>
+    <span id="saved" class="muted"></span>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+  </div>
+  <h2>Resume</h2>
+  <fieldset><div class="row"><span id="resume-name" class="muted">No resume chosen</span>
+    <label class="row"><input id="resume-file" type="file" accept=".pdf,application/pdf"> </label></div></fieldset>
+  <div id="groups"></div>
+  <h2>Years of experience by skill</h2>
+  <fieldset><div id="skills"></div>
+    <div class="row" style="margin-top:8px"><input id="skill-name" type="text" placeholder="Skill, e.g. python" style="max-width:220px">
+      <input id="skill-years" type="text" placeholder="Years, e.g. 2" style="max-width:120px"><button id="add-skill">Add</button></div></fieldset>
+  <h2>Answers you saved while applying</h2>
+  <fieldset><div id="custom" class="muted">None yet. Use "Save for next time" in the side panel.</div></fieldset>
+</main>
+<script src="facts.js"></script>
+</body>
+</html>

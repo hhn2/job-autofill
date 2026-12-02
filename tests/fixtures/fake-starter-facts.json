@@ -1,0 +1,1 @@
+{ "facts": { "first_name": "Test", "last_name": "Person", "full_name": "Test Person", "email": "test.person@example.com", "phone": "555-0100", "location": "Waterloo, ON", "school": "University of Waterloo", "authorized_us": "No", "sponsorship_us": "Yes", "race": "Prefer not to say" } }

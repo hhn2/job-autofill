@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Job Autofill",
+  "version": "0.2.0",
+  "description": "Fills job applications from your saved facts, then stops for you. Never submits.",
+  "permissions": ["storage", "unlimitedStorage", "sidePanel", "scripting", "webNavigation"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "Job Autofill" },
+  "options_page": "facts.html"
+}

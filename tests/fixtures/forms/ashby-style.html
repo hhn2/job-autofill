@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Software Engineer Intern @ Acme (Ashby-style test form)</title></head>
+<body>
+<!--
+  Hand-written test form that follows Ashby's markup patterns: each question is a .ashby-application-form-field-entry
+  with a question-title <label>, radio groups in <fieldset>s whose question label sits beside option labels,
+  Yes/No buttons backed by a hidden checkbox, checkbox groups whose boxes each have their own name,
+  a location search box, demographic questions with description text near the question, and a CAPTCHA response box.
+  Company and questions are invented. No page scripts, like a saved copy, so the Yes/No buttons can't change state.
+-->
+<div class="ashby-job-posting-heading"><h1>Software Engineer Intern</h1></div>
+<div class="ashby-application-form-container">
+  <div class="autofill-pane"><h2>Autofill from resume</h2><p>Upload your resume here to autofill key application fields.</p>
+    <input type="file" class="autofill-input"><button>Upload file</button></div>
+
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="_systemfield_name">Full Name</label>
+    <input id="_systemfield_name" name="_systemfield_name" type="text" required class="ashby-application-form-input-text"></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="_systemfield_email">Email</label>
+    <input id="_systemfield_email" name="_systemfield_email" type="email" required class="ashby-application-form-input-text"></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="q-phone">Phone</label>
+    <input id="q-phone" name="q-phone" type="tel" required></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="_systemfield_resume">Resume</label>
+    <div role="presentation" class="dropzone"><input id="_systemfield_resume" type="file"><button>Upload File</button></div></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="q-linkedin">LinkedIn Profile</label>
+    <input id="q-linkedin" name="q-linkedin" type="text" required placeholder="Type here..."></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="_systemfield_location">Current Location</label>
+    <div><input class="ashby-application-form-input-autocomplete" placeholder="Start typing..." aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" role="combobox" value=""><button></button></div></div>
+
+  <div><fieldset class="ashby-application-form-input-radio-group">
+    <label class="ashby-application-form-question-title" for="q-pronouns">What pronouns would you like our team to use when addressing you?</label>
+    <div><span><input type="radio" id="q-pronouns-0" name="q-pronouns"></span><label for="q-pronouns-0">He/Him</label></div>
+    <div><span><input type="radio" id="q-pronouns-1" name="q-pronouns"></span><label for="q-pronouns-1">She/Her</label></div>
+    <div><span><input type="radio" id="q-pronouns-2" name="q-pronouns"></span><label for="q-pronouns-2">They/Them</label></div>
+    <div><span><input type="radio" id="q-pronouns-3" name="q-pronouns"></span><label for="q-pronouns-3">Prefer not to say</label></div>
+  </fieldset></div>
+
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="q-office">We work from our offices three days a week. Are you able to commit to working from one of our offices on those days?</label>
+    <div class="ashby-application-form-input-yesno"><button aria-pressed="false" data-option="yes">Yes</button><button aria-pressed="false" data-option="no">No</button><input type="checkbox" tabindex="-1" name="q-office"></div></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="q-auth">Are you authorized to work lawfully in the United States?</label>
+    <div class="ashby-application-form-input-yesno"><button aria-pressed="false" data-option="yes">Yes</button><button aria-pressed="false" data-option="no">No</button><input type="checkbox" tabindex="-1" name="q-auth"></div></div>
+
+  <div><fieldset class="ashby-application-form-input-radio-group">
+    <label class="ashby-application-form-question-title" for="q-visa">Will you now or at any time in the future require sponsorship for employment visa status (e.g. H1B, OPT)?</label>
+    <div><span><input type="radio" id="q-visa-0" name="q-visa"></span><label for="q-visa-0">OPT</label></div>
+    <div><span><input type="radio" id="q-visa-1" name="q-visa"></span><label for="q-visa-1">H1B</label></div>
+    <div><span><input type="radio" id="q-visa-2" name="q-visa"></span><label for="q-visa-2">None</label></div>
+  </fieldset></div>
+
+  <div><fieldset class="ashby-application-form-input-checkbox-group">
+    <label class="ashby-application-form-question-title" for="q-heard">How did you hear about this opportunity? (select all that apply)</label>
+    <div><span><input type="checkbox" id="q-heard-0" name="LinkedIn"></span><label for="q-heard-0">LinkedIn</label></div>
+    <div><span><input type="checkbox" id="q-heard-1" name="Campus event"></span><label for="q-heard-1">Campus event</label></div>
+  </fieldset></div>
+
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="q-ai">What are some AI specific technologies you are comfortable with?</label>
+    <textarea id="q-ai" name="q-ai"></textarea></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title _required" for="q-why">Why do you want to work at Acme?</label>
+    <textarea id="q-why" name="q-why" required></textarea></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="q-github">Github Link</label>
+    <input id="q-github" name="q-github" type="text"></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="q-school">School</label>
+    <input id="q-school" name="q-school" type="text"></div>
+  <div class="ashby-application-form-field-entry"><label class="ashby-application-form-question-title" for="q-grad">Graduation Date</label>
+    <input id="q-grad" name="q-grad" type="text"></div>
+
+  <div class="eeoc"><h3>U.S. Equal Employment Opportunity information</h3>
+    <div><fieldset class="ashby-application-form-input-radio-group">
+      <label for="_systemfield_eeoc_gender">Gender</label><div><p>Input gender</p></div>
+      <div><span><input type="radio" id="g-0" name="eeoc_gender"></span><label for="g-0">Male</label></div>
+      <div><span><input type="radio" id="g-1" name="eeoc_gender"></span><label for="g-1">Female</label></div>
+      <div><span><input type="radio" id="g-2" name="eeoc_gender"></span><label for="g-2">Decline to self-identify</label></div>
+    </fieldset></div>
+    <div><fieldset class="ashby-application-form-input-radio-group">
+      <label for="_systemfield_eeoc_race">Race</label>
+      <div><ul><li><p><strong>Hispanic or Latino</strong> - A person of Cuban, Mexican, Puerto Rican, South or Central American, or other Spanish culture or origin.</p></li>
+        <li><p><strong>Two or More Races</strong> (Not Hispanic or Latino) - All persons who identify with more than one of the above races.</p></li></ul></div>
+      <div><span><input type="radio" id="r-0" name="eeoc_race"></span><label for="r-0">Hispanic or Latino</label></div>
+      <div><span><input type="radio" id="r-1" name="eeoc_race"></span><label for="r-1">Two or More Races</label></div>
+      <div><span><input type="radio" id="r-2" name="eeoc_race"></span><label for="r-2">Decline to self-identify</label></div>
+    </fieldset></div>
+  </div>
+
+  <button class="ashby-application-form-submit-button">Submit Application</button>
+</div>
+<footer><p><a href="#">Privacy Policy</a><a href="#">Security</a></p></footer>
+<div><textarea id="g-recaptcha-response-100000" name="g-recaptcha-response"></textarea></div>
+</body>
+</html>

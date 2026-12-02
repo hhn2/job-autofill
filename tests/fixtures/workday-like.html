@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Workday-style application (hand-written test page)</title>
+<!--
+  Imitates Workday behaviours (not a copy of Workday's markup):
+  - dropdowns are buttons ("Select One") whose option list opens at the end of <body>, away from the field
+  - school / field of study are search boxes that only search when you press Enter, and show your pick as a pill
+  - pages advance with "Save and Continue"; the site checks answers and refuses to move on if one is missing
+  - the last page is a review page with Submit
+  #strict: the site also demands a phone extension that isn't marked required.
+-->
+<style>
+  .hidden { display: none }
+  [role=listbox] { position: absolute; border: 1px solid #999; background: #fff; list-style: none; padding: 0; }
+  .error { color: #b00 }
+</style>
+</head>
+<body>
+<header><h1>Software Engineering Intern</h1><div class="job-location">Toronto, ON, Canada</div></header>
+<div id="app">
+  <section data-page="1">
+    <h2>My Information</h2>
+    <div data-automation-id="formField-legalNameSection_firstName"><label for="first">Given Name(s)<abbr>*</abbr></label><input id="first" type="text" aria-required="true"></div>
+    <div data-automation-id="formField-legalNameSection_lastName"><label for="last">Family Name<abbr>*</abbr></label><input id="last" type="text" aria-required="true"></div>
+    <div data-automation-id="formField-country"><label for="country">Country<abbr>*</abbr></label>
+      <button id="country" type="button" aria-haspopup="listbox" aria-required="true" data-options="Canada|United States of America|Mexico">Select One</button></div>
+    <div data-automation-id="formField-city"><label for="city">City</label><input id="city" type="text"></div>
+    <div data-automation-id="formField-region"><label for="region">State/Province</label>
+      <button id="region" type="button" aria-haspopup="listbox" data-options="Alberta|British Columbia|Ontario|Quebec">Select One</button></div>
+    <div data-automation-id="formField-phoneNumber"><label for="phone">Phone Number</label><input id="phone" type="text"></div>
+    <div data-automation-id="formField-phoneExtension"><label for="ext">Phone Extension</label><input id="ext" type="text"></div>
+    <div data-automation-id="formField-source"><label for="source">How Did You Hear About Us?</label>
+      <button id="source" type="button" aria-haspopup="listbox" data-options="Job Board|Referral|University">Select One</button></div>
+  </section>
+
+  <section data-page="2" class="hidden">
+    <h2>My Experience</h2>
+    <div data-automation-id="formField-jobTitle"><label for="title">Job Title</label><input id="title" type="text"></div>
+    <div data-automation-id="formField-school"><label for="school">School or University<abbr>*</abbr></label>
+      <div class="prompt"><div class="pills"></div><input id="school" type="text" data-automation-id="searchBox" placeholder="Search" aria-required="true"></div></div>
+    <div data-automation-id="formField-field"><label for="field">Field of Study</label>
+      <div class="prompt"><div class="pills"></div><input id="field" type="text" data-automation-id="searchBox" placeholder="Search"></div></div>
+  </section>
+
+  <section data-page="3" class="hidden">
+    <h2>Review</h2>
+    <p>Check your application.</p>
+  </section>
+
+  <p class="error" id="error"></p>
+  <footer>
+    <button type="button" id="back">Back</button>
+    <button type="button" id="next" data-automation-id="pageFooterNextButton">Save and Continue</button>
+    <button type="button" id="submit" class="hidden" data-automation-id="pageFooterSubmitButton">Submit</button>
+  </footer>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const strict = location.hash === "#strict";
+  window.__workday = { submitted: 0 };
+
+  // Dropdown buttons: the option list is appended to the end of <body> on click.
+  function closePopups() { document.querySelectorAll("body > [role=listbox]").forEach((l) => l.remove()); }
+  document.querySelectorAll("button[aria-haspopup=listbox]").forEach((btn) => btn.addEventListener("click", () => {
+    closePopups();
+    const list = document.createElement("ul");
+    list.setAttribute("role", "listbox");
+    btn.dataset.options.split("|").forEach((t) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.innerHTML = `<div>${t}</div>`;
+      li.addEventListener("click", () => { btn.textContent = t; closePopups(); });
+      list.appendChild(li);
+    });
+    document.body.appendChild(list);
+  }));
+
+  document.addEventListener("mousedown", (e) => { if (!e.target.closest("[role=listbox], [aria-haspopup=listbox]")) closePopups(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePopups(); });
+
+  // Search prompts: results only after Enter; the pick shows as a pill and the box clears.
+  const sources = { school: ["University of Waterloo", "University of Toronto", "Waterloo Collegiate"], field: ["Computer Science", "Computer Engineering"] };
+  document.querySelectorAll("input[data-automation-id=searchBox]").forEach((input) => input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    closePopups();
+    const q = input.value.trim().toLowerCase();
+    const list = document.createElement("ul");
+    list.setAttribute("role", "listbox");
+    sources[input.id].filter((s) => s.toLowerCase().includes(q)).forEach((t) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.textContent = t;
+      li.addEventListener("click", () => {
+        input.parentElement.querySelector(".pills").innerHTML = `<div data-automation-id="selectedItem">${t}</div>`;
+        input.value = "";
+        closePopups();
+      });
+      list.appendChild(li);
+    });
+    setTimeout(() => document.body.appendChild(list), 200);
+  }));
+
+  // Save and Continue checks the page; on failure it stays and shows an error.
+  let page = 1;
+  const show = (n) => {
+    document.querySelectorAll("[data-page]").forEach((s) => s.classList.toggle("hidden", Number(s.dataset.page) !== n));
+    $("next").classList.toggle("hidden", n === 3);
+    $("submit").classList.toggle("hidden", n !== 3);
+  };
+  $("next").addEventListener("click", () => {
+    const missing =
+      page === 1 ? (!$("first").value || !$("last").value || $("country").textContent === "Select One" || (strict && !$("ext").value))
+      : page === 2 ? !document.querySelector("[data-page='2'] .pills").textContent : false;
+    if (missing) { $("error").textContent = "Errors found: please complete required fields."; return; }
+    $("error").textContent = "";
+    page++;
+    show(page);
+  });
+  $("submit").addEventListener("click", () => window.__workday.submitted++);
+</script>
+</body>
+</html>

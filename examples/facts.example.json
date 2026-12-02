@@ -1,0 +1,23 @@
+{
+  "facts": {
+    "first_name": "Alex",
+    "last_name": "Example",
+    "full_name": "Alex Example",
+    "email": "alex@example.com",
+    "phone": "555-0100",
+    "city": "Waterloo",
+    "province_state": "Ontario",
+    "location": "Waterloo, ON",
+    "country": "Canada",
+    "linkedin": "https://www.linkedin.com/in/alex-example",
+    "github": "https://github.com/alex-example",
+    "school": "University of Waterloo",
+    "degree": "Bachelor's Degree",
+    "discipline": "Computer Science",
+    "grad_month": "April",
+    "grad_year": "2028",
+    "authorized_ca": "Yes",
+    "sponsorship_ca": "No",
+    "years:python": "2"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Job Application for Software Engineer Intern at Acme (Greenhouse-style test form)</title></head>
+<body>
+<!--
+  Hand-written test form that follows Greenhouse's markup patterns: labels linked by for/aria-labelledby,
+  searchable dropdowns (input role=combobox with a hidden required twin), a resume group labelled by a heading
+  while its own label says "Attach", a phone country picker whose option list is always in the page, follow-up
+  questions, and a consent checkbox. Company and questions are invented. No page scripts, like a saved copy,
+  so the dropdowns here can't open.
+-->
+<div class="job__header"><h1>Software Engineer Intern</h1><div class="job__location">Toronto, ON</div></div>
+<button type="button">Apply</button>
+<form id="application-form">
+  <div class="text-input-wrapper"><label id="first_name-label" for="first_name" class="label">First Name<span aria-hidden="true">*</span></label>
+    <input id="first_name" type="text" aria-required="true" aria-labelledby="first_name-label"></div>
+  <div class="text-input-wrapper"><label id="last_name-label" for="last_name" class="label">Last Name<span aria-hidden="true">*</span></label>
+    <input id="last_name" type="text" aria-required="true" aria-labelledby="last_name-label"></div>
+  <div class="text-input-wrapper"><label id="email-label" for="email" class="label">Email<span aria-hidden="true">*</span></label>
+    <input id="email" type="text" aria-required="true" aria-labelledby="email-label"></div>
+
+  <fieldset class="phone-input"><legend>Phone</legend>
+    <div class="select"><div class="select__container"><label id="country-label" for="country" class="label select__label">Country<span aria-hidden="true">*</span></label>
+      <div class="select-shell"><div class="select__control"><div class="select__value-container">
+        <div class="select__input-container"><input class="select__input" id="country" type="text" role="combobox" aria-expanded="false" aria-required="true" aria-labelledby="country-label" value=""></div></div>
+        <div class="select__indicators"><button type="button" aria-label="Toggle flyout" tabindex="-1"></button></div></div>
+        <input required tabindex="-1" aria-hidden="true" value=""></div></div></div>
+    <div class="iti"><button type="button" aria-label="Select country"></button>
+      <div class="iti__dropdown-content"><input type="search" id="iti-0__search-input" aria-label="Search">
+        <ul role="listbox" id="iti-0__country-listbox"><li role="option">Canada +1</li><li role="option">United States +1</li><li role="option">Mexico +52</li></ul></div>
+      <label id="phone-label" for="phone" class="label">Phone<span aria-hidden="true">*</span></label>
+      <input id="phone" type="tel" aria-required="true" aria-labelledby="phone-label"></div>
+  </fieldset>
+
+  <div class="select"><div class="select__container"><label id="candidate-location-label" for="candidate-location" class="label select__label">Location (City)<span aria-hidden="true">*</span></label>
+    <div class="select-shell"><div class="select__control"><div class="select__value-container">
+      <div class="select__input-container"><input class="select__input" id="candidate-location" type="text" role="combobox" aria-expanded="false" aria-required="true" aria-labelledby="candidate-location-label" value=""></div></div></div>
+      <input required tabindex="-1" aria-hidden="true" value=""></div></div>
+    <button type="button">Locate me</button></div>
+
+  <div role="group" aria-labelledby="upload-label-resume" aria-required="true"><div id="upload-label-resume" class="label upload-label">Resume/CV<span aria-hidden="true">*</span></div>
+    <div class="file-upload"><button type="button">Attach</button><label for="resume" class="visually-hidden">Attach</label>
+      <input id="resume" type="file" accept=".pdf,.doc,.docx,.txt,.rtf"></div>
+    <button type="button">Dropbox</button><button type="button">Enter manually</button></div>
+
+  <div class="education--container">
+    <div class="select"><div class="select__container"><label id="school--0-label" for="school--0" class="label select__label">School<span aria-hidden="true">*</span></label>
+      <div class="select-shell"><div class="select__control"><div class="select__value-container"><div class="select__input-container">
+        <input class="select__input" id="school--0" type="text" role="combobox" aria-expanded="false" aria-required="true" aria-labelledby="school--0-label" value=""></div></div></div>
+        <input required tabindex="-1" aria-hidden="true" value=""></div></div></div>
+    <div class="select"><div class="select__container"><label id="end-month--0-label" for="end-month--0" class="label select__label">End date month<span aria-hidden="true">*</span></label>
+      <div class="select-shell"><div class="select__control"><div class="select__value-container"><div class="select__input-container">
+        <input class="select__input" id="end-month--0" type="text" role="combobox" aria-expanded="false" aria-required="true" aria-labelledby="end-month--0-label" value=""></div></div></div>
+        <input required tabindex="-1" aria-hidden="true" value=""></div></div></div>
+    <div class="text-input-wrapper"><label id="end-year--0-label" for="end-year--0" class="label">End date year<span aria-hidden="true">*</span></label>
+      <input id="end-year--0" type="number" aria-required="true" aria-labelledby="end-year--0-label"></div>
+  </div>
+
+  <div class="text-input-wrapper"><label id="question_1-label" for="question_1" class="label">LinkedIn Profile</label>
+    <input id="question_1" type="text" aria-required="false" aria-labelledby="question_1-label"></div>
+  <div class="select"><div class="select__container"><label id="question_2-label" for="question_2" class="label select__label">Are you legally authorized to work in the US?<span aria-hidden="true">*</span></label>
+    <div class="select-shell"><div class="select__control"><div class="select__value-container"><div class="select__input-container">
+      <input class="select__input" id="question_2" type="text" role="combobox" aria-expanded="false" aria-required="true" aria-labelledby="question_2-label" value=""></div></div></div>
+      <input required tabindex="-1" aria-hidden="true" value=""></div></div></div>
+  <div class="select"><div class="select__container"><label id="question_3-label" for="question_3" class="label select__label">Have you ever worked for Acme as an employee, intern or contractor?<span aria-hidden="true">*</span></label>
+    <div class="select-shell"><div class="select__control"><div class="select__value-container"><div class="select__input-container">
+      <input class="select__input" id="question_3" type="text" role="combobox" aria-expanded="false" aria-required="true" aria-labelledby="question_3-label" value=""></div></div></div>
+      <input required tabindex="-1" aria-hidden="true" value=""></div></div></div>
+  <div class="text-input-wrapper"><label id="question_4-label" for="question_4" class="label">If you answered "Yes" to the above question, please provide additional information here:</label>
+    <input id="question_4" type="text" aria-required="false" aria-labelledby="question_4-label"></div>
+
+  <div class="eeoc__container">
+    <div class="select"><div class="select__container"><label id="race-label" for="race" class="label select__label">What is your race or ethnicity?<span aria-hidden="true">*</span></label>
+      <div class="select-shell"><div class="select__control"><div class="select__value-container"><div class="select__input-container">
+        <input class="select__input" id="race" type="text" role="combobox" aria-expanded="false" aria-required="true" aria-labelledby="race-label" value=""></div></div></div>
+        <input required tabindex="-1" aria-hidden="true" value=""></div></div></div>
+    <div class="checkbox"><input type="checkbox" id="gdpr_consent_1" name="gdpr_consent" required>
+      <label for="gdpr_consent_1">By checking this box, I consent to Acme collecting, storing, and processing my responses to the demographic data surveys above.<span aria-hidden="true">*</span></label></div>
+  </div>
+  <button type="submit" class="btn btn--pill">Submit application</button>
+</form>
+</body>
+</html>

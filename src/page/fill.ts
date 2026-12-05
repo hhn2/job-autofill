@@ -20,6 +20,7 @@ export async function fillPage(opts: FillOptions): Promise<PageReport> {
   const settleMs = opts.settleMs ?? 4000;
   const context: Context = { jobCountry: opts.context?.jobCountry ?? detectJobCountry(document) };
   let pagesAdvanced = 0;
+  forgetGone();
 
   for (;;) {
     await fillVisible(opts, context, settleMs);
@@ -36,6 +37,15 @@ export async function fillPage(opts: FillOptions): Promise<PageReport> {
     }
     pagesAdvanced++;
   }
+}
+
+/**
+ * Questions still waiting on you that are no longer on the page: you answered them and moved on
+ * yourself. Single-page sites (Workday) swap each step's questions in place, so they'd linger.
+ */
+function forgetGone() {
+  const present = new Set(scan(document).map((f) => f.key));
+  for (const [key, r] of reports) if (r.status === "needs-you" && !present.has(key)) reports.delete(key);
 }
 
 function summary(stoppedAt: PageReport["stoppedAt"], pagesAdvanced: number, context: Context): PageReport {
@@ -179,7 +189,8 @@ function nextStep(): Step {
     }),
   }));
   if (kinds.some((k) => k.kind === "submit")) return { kind: "submit" };
-  if ([...reports.values()].some((r) => r.status === "needs-you" && r.required)) return { kind: "needs-you" };
+  const present = new Set(scan(document).map((f) => f.key));
+  if ([...reports.values()].some((r) => r.status === "needs-you" && r.required && present.has(r.key))) return { kind: "needs-you" };
   const nexts = kinds.filter((k) => k.kind === "next");
   if (nexts.length === 1) return { kind: "next", button: nexts[0].b };
   return { kind: nexts.length ? "unclear-button" : "no-buttons" };
